@@ -15,12 +15,14 @@ export default class VpnIndicatorExtension extends Extension {
         this._busy = false;
         this._angle = 0;
         this._indicator = new PanelMenu.Button(0.0, 'VPN Indicator', false);
+        this._indicator.set_style('padding-left: 4px; padding-right: 4px;');
 
         const iconFile = Gio.File.new_for_path(`${this.path}/icons/globe-symbolic.svg`);
         this._icon = new St.Icon({
             gicon: new Gio.FileIcon({file: iconFile}),
-            icon_size: 18,
-            style: 'color: #9ca3af;',
+            icon_size: 16,
+            style_class: 'system-status-icon',
+            opacity: 128,
             y_align: Clutter.ActorAlign.CENTER,
         });
         this._indicator.add_child(this._icon);
@@ -66,18 +68,19 @@ export default class VpnIndicatorExtension extends Extension {
                     const [, out] = p.communicate_utf8_finish(result);
                     const state = JSON.parse(out);
                     const online = state.BackendState === 'Running';
-                    this._vpnActive = state.ExitNodeStatus?.TailscaleIPs?.includes(EXIT_NODE) || false;
+                    this._vpnActive = state.ExitNodeStatus?.TailscaleIPs
+                        ?.some(ip => ip.split('/')[0] === EXIT_NODE) || false;
                     this._busy = true;
                     this._toggle.setToggleState(this._vpnActive);
                     this._busy = false;
                     if (this._vpnActive) {
-                        this._icon.set_style('color: #22c55e;');
+                        this._icon.opacity = 255;
                         this._status.label.text = 'VPN ligada — Exit Node em uso';
                     } else if (online) {
-                        this._icon.set_style('color: #38bdf8;');
+                        this._icon.opacity = 128;
                         this._status.label.text = 'VPN desligada';
                     } else {
-                        this._icon.set_style('color: #9ca3af;');
+                        this._icon.opacity = 96;
                         this._status.label.text = 'Tailscale desconectado';
                     }
                 } catch (_) { this._status.label.text = 'Falha ao consultar Tailscale'; }
