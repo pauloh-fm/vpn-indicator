@@ -3,7 +3,7 @@ set -euo pipefail
 
 EXIT_NODE="${1:-}"
 ADGUARD_URL="${2:-}"
-UUID="vpn-indicator@local"
+UUID="vpn-indicator@pauloh-fm.dev"
 SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$UUID"
 TARGET_DIR="$HOME/.local/share/gnome-shell/extensions/$UUID"
 
@@ -30,7 +30,7 @@ cat > "$HOME/.config/autostart/vpn-indicator.desktop" <<'EOF'
 Type=Application
 Name=VPN Indicator
 Comment=Enable VPN Indicator after GNOME login
-Exec=sh -c "sleep 8; /usr/bin/gnome-extensions enable vpn-indicator@local"
+Exec=sh -c "sleep 8; /usr/bin/gnome-extensions enable vpn-indicator@pauloh-fm.dev"
 X-GNOME-Autostart-enabled=true
 NoDisplay=true
 EOF

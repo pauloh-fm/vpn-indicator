@@ -1,0 +1,7 @@
+{
+  "uuid": "vpn-indicator@pauloh-fm.dev",
+  "name": "VPN Indicator",
+  "description": "Animated GNOME panel indicator and toggle for a Tailscale Exit Node.",
+  "shell-version": ["50"],
+  "version": 2
+}
