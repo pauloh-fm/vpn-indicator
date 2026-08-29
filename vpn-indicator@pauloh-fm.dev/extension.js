@@ -16,14 +16,12 @@ export default class VpnIndicatorExtension extends Extension {
         this._vpnActive = false;
         this._adguardActive = false;
         this._busy = false;
-        this._angle = 0;
 
         this._indicator = new PanelMenu.Button(0.0, 'VPN and AdGuard', false);
         const box = new St.BoxLayout({style_class: 'panel-status-indicators-box'});
 
         this._shield = this._fileIcon('shield-symbolic.svg');
         this._globe = this._fileIcon('globe-symbolic.svg');
-        this._globe.set_pivot_point(0.5, 0.5);
         box.add_child(this._shield);
         box.add_child(this._globe);
         this._indicator.add_child(box);
@@ -52,16 +50,6 @@ export default class VpnIndicatorExtension extends Extension {
         Main.panel.addToStatusArea(this.uuid, this._indicator, 1, 'right');
         this._refresh();
         this._refreshTimer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, () => { this._refresh(); return GLib.SOURCE_CONTINUE; });
-        this._spinTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 80, () => {
-            if (this._vpnActive) {
-                this._angle = (this._angle + 12) % 360;
-                this._globe.rotation_angle_y = this._angle;
-            } else {
-                this._angle = 0;
-                this._globe.rotation_angle_y = 0;
-            }
-            return GLib.SOURCE_CONTINUE;
-        });
     }
 
     _fileIcon(name) {
@@ -128,7 +116,6 @@ export default class VpnIndicatorExtension extends Extension {
 
     disable() {
         if (this._refreshTimer) GLib.source_remove(this._refreshTimer);
-        if (this._spinTimer) GLib.source_remove(this._spinTimer);
         this._indicator?.destroy();
         this._indicator = null;
     }
