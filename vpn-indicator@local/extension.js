@@ -1,5 +1,6 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -10,6 +11,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 const EXIT_NODE = '__EXIT_NODE__';
 const ADGUARD_URL = '__ADGUARD_URL__';
 
+const VpnIndicator = GObject.registerClass(
 class VpnIndicator extends PanelMenu.Button {
     constructor(extensionPath) {
         super(0.0, 'VPN Indicator');
@@ -123,7 +125,7 @@ class VpnIndicator extends PanelMenu.Button {
             GLib.source_remove(this._spinTimer);
         super.destroy();
     }
-}
+});
 
 export default class VpnIndicatorExtension extends Extension {
     enable() {
