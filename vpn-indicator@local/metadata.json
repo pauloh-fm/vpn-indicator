@@ -1,0 +1,7 @@
+{
+  "uuid": "vpn-indicator@local",
+  "name": "VPN Indicator",
+  "description": "GNOME panel indicator for Tailscale DNS and Exit Node status.",
+  "shell-version": ["50"],
+  "version": 1
+}
