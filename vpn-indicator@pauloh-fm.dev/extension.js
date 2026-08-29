@@ -55,10 +55,10 @@ export default class VpnIndicatorExtension extends Extension {
         this._spinTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 80, () => {
             if (this._vpnActive) {
                 this._angle = (this._angle + 12) % 360;
-                this._globe.rotation_angle_z = this._angle;
+                this._globe.rotation_angle_y = this._angle;
             } else {
                 this._angle = 0;
-                this._globe.rotation_angle_z = 0;
+                this._globe.rotation_angle_y = 0;
             }
             return GLib.SOURCE_CONTINUE;
         });
