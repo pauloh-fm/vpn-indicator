@@ -2,9 +2,8 @@
 
 A small GNOME Shell panel indicator for Tailscale Exit Nodes.
 
-- Blue stationary globe: Tailscale is online, VPN exit routing is off.
-- Green spinning globe: the configured Exit Node is active.
-- Gray globe: Tailscale is disconnected.
+- The globe is bright when the configured Exit Node is active and dim otherwise.
+- The shield shows the AdGuard status independently of the globe.
 - Popup toggle: turn VPN exit routing on/off. AdGuard/DNS is intentionally managed by the separate adguard-indicator project.
 - Optional shortcut to an AdGuard Home dashboard.
 
